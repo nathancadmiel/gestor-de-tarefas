@@ -1,7 +1,7 @@
 :root {
-  --primary-collor: #2C2C54;
-  --secondary-collor: #474787;
-  --tertiary-collor: #AAABBB;
+  --primary-color: #2C2C54;
+  --secondary-color: #474787;
+  --tertiary-color: #AAABBB;
   --quarternary-color: #ECECEC;
 }
 
@@ -18,7 +18,7 @@ body {
 }
 
 body {
-  background-color: var(--primary-collor);
+  background-color: var(--primary-color);
   color: #fff
 }
 
