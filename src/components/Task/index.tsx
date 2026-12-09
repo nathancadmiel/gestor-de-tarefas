@@ -31,7 +31,9 @@ deadline, onDelete}:TaskProps) {
                             onChange={() => setIsChecked(!isChecked)}
 
                         />
-                        <button>
+                        <button
+                            onClick={onDelete}
+                        >
                             <FiTrash />
                         </button>
                     </div>
