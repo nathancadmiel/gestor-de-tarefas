@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sqlite database
+backend/.database/
+
+# compiled config files
+backend/config/*.js
+backend/config/*.d.ts
+backend/config/*.map
