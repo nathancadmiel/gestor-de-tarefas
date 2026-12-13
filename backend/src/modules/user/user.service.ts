@@ -4,6 +4,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UserService {
@@ -15,6 +16,11 @@ export class UserService {
   async create(createUserDto: CreateUserDto) {
     await this.emailExists(createUserDto.email);
 
+    const salt = await bcrypt.genSalt();
+    const hash = await bcrypt.hash(createUserDto.password, salt);
+
+    createUserDto.password = hash;
+
     const user = await this.userRepository.save(createUserDto);
     const { password, ...userWithoutPassword } = user;
 
@@ -22,7 +28,14 @@ export class UserService {
   }
 
   async findAll() {
-    return await this.userRepository.find();
+    return await this.userRepository.find({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        password: true,
+      },
+    });
   }
 
   async findOne(id: number) {
@@ -38,6 +51,14 @@ export class UserService {
 
     if (!updateUserDto || Object.keys(updateUserDto).length === 0) {
       throw new BadRequestException('Email já existe.');
+    }
+
+    if (updateUserDto.password) {
+      const salt = await bcrypt.genSalt();
+      const hash = await bcrypt.hash(updateUserDto.password, salt);
+
+      updateUserDto.password = hash;
+      
     }
 
     return await this.userRepository.update(id, updateUserDto);
