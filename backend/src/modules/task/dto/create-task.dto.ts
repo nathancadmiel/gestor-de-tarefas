@@ -1,6 +1,7 @@
-import { IsDateString, IsEnum, IsInt, IsNotEmpty, IsString } from "class-validator";
+import { IsDateString, IsEnum, IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Status } from "../../../common/enum/Status.enum";
 import { Priority } from "../../../common/enum/Priority.enum";
+import { Transform, Type } from "class-transformer";
 
 export class CreateTaskDto {
     @IsString({ message: 'Título deve ser uma string.'})
@@ -12,9 +13,9 @@ export class CreateTaskDto {
     description: string;
 
     @IsString({ message: 'Status deve ser uma string.'})
-    @IsNotEmpty({ message: 'Status é obrigatório.'})
+    @IsOptional({ message: 'Status é opcional.'})
     @IsEnum(Status)
-    status: Status;
+    status?: Status;
 
     @IsDateString({}, {message: 'Data limite deve ser uma data válida. '})
     @IsNotEmpty({ message: 'Data limite é obrigatória.'})
@@ -27,6 +28,7 @@ export class CreateTaskDto {
 
     @IsInt({ message: 'Usuário deve ser um número inteiro. '})
     @IsNotEmpty({ message: 'Usuário é obrigatório.'})
+    @Type(() => Number)
     userId: number;
 
 }

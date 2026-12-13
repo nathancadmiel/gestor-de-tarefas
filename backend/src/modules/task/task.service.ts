@@ -1,26 +1,49 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Task } from './entities/task.entity';
+import { Repository } from 'typeorm';
+import { UserService } from '../user/user.service';
 
 @Injectable()
 export class TaskService {
-  create(createTaskDto: CreateTaskDto) {
-    return 'This action adds a new task';
+  constructor (
+    @InjectRepository(Task)
+    private taskRepository: Repository<Task>,
+    private readonly userService: UserService,
+  ) {}
+
+  async create(createTaskDto: CreateTaskDto) {
+    await this.userService.findOne(createTaskDto.userId);
+    return await this.taskRepository.save(createTaskDto);
   }
 
-  findAll() {
-    return `This action returns all task`;
+  async findAll() {
+    return await this.taskRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} task`;
-  }
+  async findOne(id: number) {
+    try {
+      return await this.taskRepository.findOneByOrFail({id});
+    } catch (error) {
+      throw new NotFoundException('Tarefa não encontrada. ')
+    }
+ }
 
-  update(id: number, updateTaskDto: UpdateTaskDto) {
-    return `This action updates a #${id} task`;
-  }
+  async update(id: number, updateTaskDto: UpdateTaskDto) {
+    await this.findOne(id);
 
-  remove(id: number) {
-    return `This action removes a #${id} task`;
+    if (updateTaskDto.userId) {
+      await this.userService.findOne(updateTaskDto.userId);
+  }
+    return await this.taskRepository.update(id, updateTaskDto);
+} 
+
+  async remove(id: number) {
+
+    await this.findOne(id);
+
+    return await this.taskRepository.delete(id);
   }
 }
