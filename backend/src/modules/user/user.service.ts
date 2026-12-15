@@ -46,6 +46,19 @@ export class UserService {
     }
   }
 
+
+  async findByEmail(email: string) {
+  return await this.userRepository.findOne({
+    where: { email },
+    select: {
+      id: true,
+      email: true,
+      password: true,
+    },
+  });
+}
+
+
   async update(id: number, updateUserDto: UpdateUserDto) {
     await this.findOne(id);
 
