@@ -10,11 +10,15 @@ import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot( {
-      isGlobal: true, 
+    ConfigModule.forRoot({
+      isGlobal: true,
       envFilePath: '.env',
     }),
-    TypeOrmModule.forRoot(config),UserModule, TaskModule, AuthModule],
+    TypeOrmModule.forRoot(config),
+    UserModule,
+    TaskModule,
+    AuthModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
