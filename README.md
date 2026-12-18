@@ -36,7 +36,7 @@ Projeto de gerenciamento de tarefas estruturado em monorepo, dividindo o front-e
 ## Estrutura do repositório
 
 ```text
-gestor-de-tarefas-novo/
+gestor-de-tarefas/
 ├── backend/    # API REST em NestJS
 └── frontend/   # Aplicação web em Next.js
 ```
@@ -45,8 +45,8 @@ gestor-de-tarefas-novo/
 
 ### 1. Clonar o repositório
 ```bash
-git clone https://github.com/nathancadmiel/gestor-de-tarefas-novo.git
-cd gestor-de-tarefas-novo
+git clone https://github.com/nathancadmiel/gestor-de-tarefas.git
+cd gestor-de-tarefas
 ```
 
 ### 2. Rodar o Back-end
